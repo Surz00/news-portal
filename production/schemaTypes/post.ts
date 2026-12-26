@@ -37,7 +37,7 @@ export default defineType({
       validation: (Rule) => Rule.required().min(50).max(160),
     }),
 
-    // 🔹 MAIN IMAGE (GOOGLE DISCOVER)
+    // 🔹 MAIN IMAGE (REQUIRED BEFORE PUBLISHING)
     defineField({
       name: "image",
       title: "Main Image (1200×675)",
@@ -46,7 +46,7 @@ export default defineType({
         hotspot: true,
       },
       description:
-        "Landscape image only | No text/banner | Mandatory for Discover",
+        "Landscape image only | No text/banner | Add a properly licensed image before publishing",
       validation: (Rule) => Rule.required(),
     }),
 
@@ -59,7 +59,7 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
 
-    // 🔹 CATEGORY (CHAMBA / HIMACHAL)
+    // 🔹 CATEGORY (CHAMBA / HIMACHAL / NATIONAL)
     defineField({
       name: "category",
       title: "Category",
@@ -76,7 +76,7 @@ export default defineType({
       initialValue: false,
     }),
 
-    // 🔹 PUBLISHED DATE (GOOGLE NEWS)
+    // 🔹 PUBLISHED DATE
     defineField({
       name: "publishedAt",
       title: "Published At",
@@ -85,12 +85,44 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
 
-    // 🔹 AUTHOR (TRUST SIGNAL)
+    // 🔹 AUTHOR
     defineField({
       name: "author",
       title: "Author Name",
       type: "string",
       initialValue: "Taza Truth Team",
+    }),
+
+    // 🔹 AI EDITORIAL SOURCE METADATA
+    defineField({
+      name: "sourceUrl",
+      title: "Original Source URL",
+      type: "url",
+      description: "Original publisher link used to prepare this draft.",
+    }),
+    defineField({
+      name: "sourceName",
+      title: "Original Publisher",
+      type: "string",
+    }),
+    defineField({
+      name: "sourcePublishedAt",
+      title: "Original Source Published At",
+      type: "datetime",
+    }),
+    defineField({
+      name: "aiGenerated",
+      title: "AI Prepared Draft",
+      type: "boolean",
+      initialValue: false,
+      readOnly: true,
+    }),
+    defineField({
+      name: "editorialNotes",
+      title: "Editorial Review Notes",
+      type: "text",
+      rows: 5,
+      readOnly: true,
     }),
   ],
 
