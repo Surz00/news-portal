@@ -1,0 +1,41 @@
+name: Prepare AI news drafts
+
+on:
+  schedule:
+    # Runs every two hours (UTC). GitHub may delay scheduled runs during busy periods.
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taza-truth-ai-news-drafts
+  cancel-in-progress: false
+
+jobs:
+  prepare-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare unpublished Sanity drafts
+        run: node scripts/ai-news-drafts.mjs
+        env:
+          SANITY_PROJECT_ID: yer1iozn
+          SANITY_DATASET: production
+          SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          MAX_DRAFTS_PER_RUN: 5
